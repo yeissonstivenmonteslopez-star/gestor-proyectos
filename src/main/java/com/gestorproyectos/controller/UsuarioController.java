@@ -4,6 +4,7 @@ import com.gestorproyectos.dao.UsuarioDAO;
 import com.gestorproyectos.model.Usuario;
 import com.gestorproyectos.model.RolUsuario;
 import org.springframework.http.ResponseEntity;
+import org.springframework.lang.NonNull;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -35,7 +36,7 @@ public class UsuarioController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<?> buscar(@PathVariable Long id) {
+    public ResponseEntity<?> buscar(@PathVariable @NonNull Long id) {
         return dao.buscarPorId(id).map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 }

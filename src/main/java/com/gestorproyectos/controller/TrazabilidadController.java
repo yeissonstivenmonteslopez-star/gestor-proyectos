@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Objects;
 
 @RestController
 @RequestMapping("/api/trazabilidad")
@@ -29,9 +30,9 @@ public class TrazabilidadController {
         if (t.getProyecto()==null || t.getProyecto().getIdProyecto()==null || t.getUsuarioQueRealiza()==null || t.getUsuarioQueRealiza().getIdUsuario()==null || t.getNuevoEstado()==null) {
             return ResponseEntity.badRequest().body("Proyecto (id), usuarioQueRealiza (id) y nuevoEstado son obligatorios");
         }
-        Proyecto p = proyectoDAO.buscarPorId(t.getProyecto().getIdProyecto()).orElse(null);
+        Proyecto p = proyectoDAO.buscarPorId(Objects.requireNonNull(t.getProyecto().getIdProyecto())).orElse(null);
         if (p==null) return ResponseEntity.badRequest().body("Proyecto no existe");
-        Usuario u = usuarioDAO.buscarPorId(t.getUsuarioQueRealiza().getIdUsuario()).orElse(null);
+        Usuario u = usuarioDAO.buscarPorId(Objects.requireNonNull(t.getUsuarioQueRealiza().getIdUsuario())).orElse(null);
         if (u==null) return ResponseEntity.badRequest().body("Usuario que realiza no existe");
 
         t.setProyecto(p);
@@ -42,6 +43,6 @@ public class TrazabilidadController {
 
     @GetMapping("/proyecto/{id}")
     public ResponseEntity<List<com.gestorproyectos.model.Trazabilidad>> historial(@PathVariable Long id) {
-        return ResponseEntity.ok(trazDAO.historialPorProyecto(id));
+        return ResponseEntity.ok(trazDAO.historialPorProyecto(Objects.requireNonNull(id)));
     }
 }

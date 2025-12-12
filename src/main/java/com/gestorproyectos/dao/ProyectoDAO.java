@@ -3,6 +3,7 @@ package com.gestorproyectos.dao;
 import com.gestorproyectos.model.Proyecto;
 import com.gestorproyectos.model.Usuario;
 import com.gestorproyectos.repository.ProyectoRepository;
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -15,7 +16,7 @@ public class ProyectoDAO {
 
     public ProyectoDAO(ProyectoRepository repo) { this.repo = repo; }
 
-    public Proyecto crear(Proyecto p, Usuario gestor) {
+    public @NonNull Proyecto crear(@NonNull Proyecto p, @NonNull Usuario gestor) {
         // Asignaciones automáticas de fechas y gestor validado por el servicio llamador
         p.setFechaRadicacion(LocalDateTime.now());
         p.setFechaUltimaActualizacion(LocalDateTime.now());
@@ -23,7 +24,7 @@ public class ProyectoDAO {
         return repo.save(p);
     }
 
-    public List<Proyecto> listar() { return repo.findAll(); }
-    public Optional<Proyecto> buscarPorId(Long id) { return repo.findById(id); }
-    public Proyecto guardar(Proyecto p) { p.setFechaUltimaActualizacion(LocalDateTime.now()); return repo.save(p); }
+    public @NonNull List<Proyecto> listar() { return repo.findAll(); }
+    public Optional<Proyecto> buscarPorId(@NonNull Long id) { return repo.findById(id); }
+    public @NonNull Proyecto guardar(@NonNull Proyecto p) { p.setFechaUltimaActualizacion(LocalDateTime.now()); return repo.save(p); }
 }
